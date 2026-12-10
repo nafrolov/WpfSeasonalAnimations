@@ -1,5 +1,6 @@
 ![](./Art/snowfallCover.gif)
 ![](./Art/leaffallCover.gif)
+![](./Art/flowerbloomCover.gif)
 
 <h1 align="center">WpfSeasonalAnimations</h1>
 <p align="center">

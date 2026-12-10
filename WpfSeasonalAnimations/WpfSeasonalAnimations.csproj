@@ -13,22 +13,22 @@
     <PackageReadmeFile>README.nuget.md</PackageReadmeFile>
     <RepositoryUrl>https://github.com/nafrolov/WpfSeasonalAnimations</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
-    <PackageTags>seasons,snow,snowfall,wpf,snowflake,winter,leaf,leaffall,autumn</PackageTags>
+    <PackageTags>seasons,snow,snowfall,wpf,snowflake,winter,leaf,leaffall,autumn, flower, bloom, spring</PackageTags>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageIcon>icon.png</PackageIcon>
-    <PackageReleaseNotes>Full snowfall and leaf fall controls support</PackageReleaseNotes>
-    <Version>1.0.0</Version>
+    <PackageReleaseNotes>Add flower bloom control support</PackageReleaseNotes>
+    <Version>1.1.0</Version>
   </PropertyGroup>
 
   <ItemGroup>
-    <None Include="..\Art\icon.png">
+    <Resource Include="..\Art\icon.png">
       <Pack>True</Pack>
       <PackagePath>\</PackagePath>
-    </None>
-    <None Include="..\README.nuget.md">
+    </Resource>
+    <Resource Include="..\README.nuget.md">
       <Pack>True</Pack>
       <PackagePath>\</PackagePath>
-    </None>
+    </Resource>
   </ItemGroup>
 
 </Project>
