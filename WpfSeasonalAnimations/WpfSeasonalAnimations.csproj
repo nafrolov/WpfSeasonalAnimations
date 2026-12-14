@@ -25,6 +25,18 @@
       <Pack>True</Pack>
       <PackagePath>\</PackagePath>
     </Resource>
+	<Resource Include="..\Art\flower.png">
+	    <Pack>True</Pack>
+		<PackagePath>\</PackagePath>
+	</Resource>
+	<Resource Include="..\Art\maple_leaf.png">
+		<Pack>True</Pack>
+		<PackagePath>\</PackagePath>
+	</Resource>
+	<Resource Include="..\Art\snowflake.png">
+		<Pack>True</Pack>
+		<PackagePath>\</PackagePath>
+	</Resource>
     <Resource Include="..\README.nuget.md">
       <Pack>True</Pack>
       <PackagePath>\</PackagePath>

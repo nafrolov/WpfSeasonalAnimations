@@ -15,69 +15,85 @@
     mc:Ignorable="d">
     <Grid>
         <TabControl>
-            <TabItem Header="Snowfall">
+            <TabItem>
+                <TabItem.Header>
+                    <StackPanel Orientation="Horizontal">
+                        <Image Source="pack://application:,,,/WpfSeasonalAnimations;component/snowflake.png" Width="16" Height="16" Margin="0,0,5,0"/>
+                        <TextBlock Text="Snowfall" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </TabItem.Header>
                 <Grid Background="#000024">
                     <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
                         <TextBlock
-                HorizontalAlignment="Center"
-                FontSize="90"
-                FontWeight="Medium"
-                Foreground="White">
-                WpfSnowfall
+                        HorizontalAlignment="Center"
+                        FontSize="90"
+                        FontWeight="Medium"
+                        Foreground="White">
+                            WpfSnowfall
                         </TextBlock>
-
                         <TextBlock
-                Margin="0,8,0,0"
-                HorizontalAlignment="Center"
-                FontSize="40"
-                Foreground="#EEEEEE">
-                Add a touch of snow in your apps
+                        Margin="0,8,0,0"
+                        HorizontalAlignment="Center"
+                        FontSize="40"
+                        Foreground="#EEEEEE">
+                            Add a touch of snow in your apps
                         </TextBlock>
                     </StackPanel>
                     <sf:Snowfall
-            EmissionRate="5"
-            Fill="White"
-            LeaveAnimation="Fade"
-            OpacityFactor="1"
-            ParticleSpeed="1"
-            ScaleFactor="1.1"
-            Visibility="Visible" />
+                        EmissionRate="5"
+                        Fill="White"
+                        LeaveAnimation="Fade"
+                        OpacityFactor="1"
+                        ParticleSpeed="1"
+                        ScaleFactor="1.1"
+                        Visibility="Visible"/>
                 </Grid>
             </TabItem>
-            <TabItem Header="Leaf fall">
+            <TabItem>
+                <TabItem.Header>
+                    <StackPanel Orientation="Horizontal">
+                        <Image Source="pack://application:,,,/WpfSeasonalAnimations;component/maple_leaf.png" Width="16" Height="16" Margin="0,0,5,0"/>
+                        <TextBlock Text="Leaf fall" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </TabItem.Header>
                 <Grid Background="DarkSlateGray">
                     <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
                         <TextBlock
-                    HorizontalAlignment="Center"
-                    FontSize="90"
-                    FontWeight="Medium"
-                    Foreground="Moccasin">
-                    WpfLeaffall
+                        HorizontalAlignment="Center"
+                        FontSize="90"
+                        FontWeight="Medium"
+                        Foreground="Moccasin">
+                            WpfLeaffall
                         </TextBlock>
-
                         <TextBlock
-                    Margin="0,8,0,0"
-                    HorizontalAlignment="Center"
-                    FontSize="40"
-                    Foreground="Moccasin">
-                    Autumn vibes
+                        Margin="0,8,0,0"
+                        HorizontalAlignment="Center"
+                        FontSize="40"
+                        Foreground="Moccasin">
+                            Autumn vibes
                         </TextBlock>
                     </StackPanel>
                     <lf:LeafFallControl
-                    EmissionRate="2"
-                    ScaleFactor="1.6"
-                    OpacityFactor="0.9"
-                    ParticleSpeed="0.5"
-                    LeaveAnimation="Fade"
-                    Wind="0.2"
-                    Gustiness="0.3"
-                    AccumulateOnGround="True"
-                    GroundLevel="0.9"
-                    MaxGroundLeaves="150"
-                    GroundFadeSeconds="0"/>
+                        EmissionRate="2"
+                        ScaleFactor="1.6"
+                        OpacityFactor="0.9"
+                        ParticleSpeed="0.5"
+                        LeaveAnimation="Fade"
+                        Wind="0.2"
+                        Gustiness="0.3"
+                        AccumulateOnGround="True"
+                        GroundLevel="0.9"
+                        MaxGroundLeaves="150"
+                        GroundFadeSeconds="0"/>
                 </Grid>
             </TabItem>
-            <TabItem Header="Flower bloom">
+            <TabItem>
+                <TabItem.Header>
+                    <StackPanel Orientation="Horizontal">
+                        <Image Source="pack://application:,,,/WpfSeasonalAnimations;component/flower.png" Width="16" Height="16" Margin="0,0,5,0"/>
+                        <TextBlock Text="Flower bloom" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </TabItem.Header>
                 <Grid Background="#D0E7AE">
                     <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
                         <TextBlock
@@ -85,30 +101,29 @@
                         FontSize="90"
                         FontWeight="Medium"
                         Foreground="#1E3512">
-                        WpfFlowerBloom
+                            WpfFlowerBloom
                         </TextBlock>
-                        
                         <TextBlock
                         Margin="0,8,0,0"
                         HorizontalAlignment="Center"
                         FontSize="40"
                         Foreground="#1E3512">
-                        Life is blossoming!
+                            Life is blossoming
                         </TextBlock>
                     </StackPanel>
                     <fb:FlowerBloomControl
-                    EmissionRate="4"
-                    ScaleFactor="1.6"
-                    OpacityFactor="0.95"
-                    ParticleSpeed="1.0"
-                    StemFill="#4CAF50"
-                    LeaveAnimation="Fade"
-                    FadeAfterBloomSeconds="8"
-                    BottomGroundLevel="0.15"
-                    SideGroundLevel="0.32"
-                    FlowerMargin="20"
-                    SpawnFromBottom="True"
-                    SpawnFromSides="True" />
+                        EmissionRate="4"
+                        ScaleFactor="1.6"
+                        OpacityFactor="0.95"
+                        ParticleSpeed="1.0"
+                        StemFill="#4CAF50"
+                        LeaveAnimation="Fade"
+                        FadeAfterBloomSeconds="8"
+                        BottomGroundLevel="0.15"
+                        SideGroundLevel="0.32"
+                        FlowerMargin="20"
+                        SpawnFromBottom="True"
+                        SpawnFromSides="True"/>
                 </Grid>
             </TabItem>
         </TabControl>
