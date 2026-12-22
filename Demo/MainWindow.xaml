@@ -7,6 +7,7 @@
     xmlns:sf="clr-namespace:WpfSeasonalAnimations.Snowfall;assembly=WpfSeasonalAnimations"
     xmlns:lf="clr-namespace:WpfSeasonalAnimations.LeafFall;assembly=WpfSeasonalAnimations"
     xmlns:fb="clr-namespace:WpfSeasonalAnimations.FlowerBloom;assembly=WpfSeasonalAnimations"
+    xmlns:gs="clr-namespace:WpfSeasonalAnimations.GrassSway;assembly=WpfSeasonalAnimations"
     Title="Seasonal Animations"
     Icon="pack://application:,,,/WpfSeasonalAnimations;component/icon.png"
     Width="1280"
@@ -124,6 +125,35 @@
                         FlowerMargin="20"
                         SpawnFromBottom="True"
                         SpawnFromSides="True"/>
+                </Grid>
+            </TabItem>
+            <TabItem>
+                <TabItem.Header>
+                    <TextBlock Text="Grass sway" VerticalAlignment="Center"/>
+                </TabItem.Header>
+                <Grid Background="#8FD0EA">
+                    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <TextBlock
+                        HorizontalAlignment="Center"
+                        FontSize="90"
+                        FontWeight="Medium"
+                        Foreground="#123D1F">
+                            WpfGrassSway
+                        </TextBlock>
+                        <TextBlock
+                        Margin="0,8,0,0"
+                        HorizontalAlignment="Center"
+                        FontSize="40"
+                        Foreground="#123D1F">
+                            Feel the summer breeze
+                        </TextBlock>
+                    </StackPanel>
+                    <gs:GrassSwayControl
+                        GroundLevel="0.2"
+                        ScaleFactor="0.8"
+                        OpacityFactor="0.95"
+                        Wind="0.1"
+                        Gustiness="0.5"/>
                 </Grid>
             </TabItem>
         </TabControl>
