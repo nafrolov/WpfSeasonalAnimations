@@ -29,6 +29,10 @@
 	    <Pack>True</Pack>
 		<PackagePath>\</PackagePath>
 	</Resource>
+	<Resource Include="..\Art\grass.png">
+		<Pack>True</Pack>
+	    <PackagePath>\</PackagePath>
+	</Resource>
 	<Resource Include="..\Art\maple_leaf.png">
 		<Pack>True</Pack>
 		<PackagePath>\</PackagePath>
