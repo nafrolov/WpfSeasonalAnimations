@@ -56,6 +56,10 @@ namespace WpfSeasonalAnimations.GrassSway
         private const double WaveAngularSpeed = 2.0;    // radians per second
         private const double TwoPi = Math.PI * 2.0;
 
+        // Reversal easing time constants (seconds). Larger = softer/slower.
+        private const double WindSmoothingSeconds = 0.25;
+        private const double WaveDirectionSmoothingSeconds = 0.30;
+
         private readonly List<GrassParticle> _particles = new List<GrassParticle>();
         private readonly Random _rng = new Random();
 
@@ -64,6 +68,9 @@ namespace WpfSeasonalAnimations.GrassSway
         private double _gustPhase;
         private double _gust;
         private double _wavePhase;
+        private double _smoothedWind;   // low-passed effective wind, LeafFall units
+        private double _waveDirection;  // eased -1..+1 ripple travel direction
+        private bool _windStateInitialized;
 
         public GrassSwayControl()
         {
@@ -171,6 +178,7 @@ namespace WpfSeasonalAnimations.GrassSway
 
         private void OnLoaded(object sender, RoutedEventArgs e)
         {
+            _windStateInitialized = false;
             if (!_renderingHooked)
             {
                 _lastFrameTime = DateTime.UtcNow;
@@ -273,14 +281,33 @@ namespace WpfSeasonalAnimations.GrassSway
 
             double wind = Wind;
             double gustiness = Gustiness;
-            double effectiveWind = wind + _gust * gustiness * WindToEffective;
 
-            int direction;
-            if (wind > 0) direction = 1;
-            else if (wind < 0) direction = -1;
-            else direction = _gust >= 0 ? 1 : -1;
+            // Smooth the wind driving the bend so a gust zero crossing does not
+            // snap every tuft to the opposite side in one frame. Steady state
+            // still equals the full target, so wind can freely change direction.
+            double targetWind = wind + _gust * gustiness * WindToEffective;
 
-            _wavePhase += dt * WaveAngularSpeed * direction;
+            // Ease the ripple's travel direction instead of flipping it on sign changes.
+            double targetDirection;
+            if (wind > 0) targetDirection = 1;
+            else if (wind < 0) targetDirection = -1;
+            else targetDirection = _gust >= 0 ? 1 : -1;
+
+            if (!_windStateInitialized)
+            {
+                // Start at the current target so a slow first frame after load
+                // cannot produce a large smoothing step.
+                _smoothedWind = targetWind;
+                _waveDirection = targetDirection;
+                _windStateInitialized = true;
+            }
+            else
+            {
+                _smoothedWind = SmoothTowards(_smoothedWind, targetWind, dt, WindSmoothingSeconds);
+                _waveDirection = SmoothTowards(_waveDirection, targetDirection, dt, WaveDirectionSmoothingSeconds);
+            }
+
+            _wavePhase += dt * WaveAngularSpeed * _waveDirection;
             if (_wavePhase > TwoPi) _wavePhase -= TwoPi;
             else if (_wavePhase < -TwoPi) _wavePhase += TwoPi;
 
@@ -289,7 +316,7 @@ namespace WpfSeasonalAnimations.GrassSway
 
             for (int i = 0; i < _particles.Count; i++)
             {
-                _particles[i].Update(effectiveWind, _gust, _wavePhase, w, breezeGate);
+                _particles[i].Update(_smoothedWind, _gust, _wavePhase, w, breezeGate);
             }
         }
 
@@ -304,6 +331,17 @@ namespace WpfSeasonalAnimations.GrassSway
             double slow = 0.6 + 0.4 * Math.Sin(_gustPhase * 0.23 + 1.7);
 
             _gust = shaped * slow;
+        }
+
+        /// <summary>
+        /// Moves <paramref name="current"/> toward <paramref name="target"/> with
+        /// an exponential time constant. Independent of frame rate; dt must be > 0.
+        /// </summary>
+        private static double SmoothTowards(double current, double target, double dt, double timeConstant)
+        {
+            if (timeConstant <= 0) return target;
+            double alpha = 1.0 - Math.Exp(-dt / timeConstant);
+            return current + (target - current) * alpha;
         }
 
         private static double Clamp01(double value)
